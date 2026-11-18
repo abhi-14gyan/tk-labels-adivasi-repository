@@ -94,3 +94,8 @@ frontend/src/pages/         Browse, AssetDetail, Dashboard (steward), Communitie
 ## Credits
 Catalogue data: Internet Archive collections `IndiaTribal` (Ministry of Tribal Affairs, Government of India) and
 `dni.ncaa.*` (IGRMS, IGNCA, Indian Culture portal). TK Label taxonomy: [Local Contexts](https://localcontexts.org).
+
+## Deployment (free tiers)
+- **Frontend:** Vercel project `adivasi-heritage-repository` (`frontend/vercel.json` forwards `/api/*` to the backend, so the browser stays on one origin).
+- **Backend:** Render web service `tk-labels-api` (`render.yaml`); the build runs `ingest.py` + `seed.py` to create the database from `data/raw`.
+- Render's free tier sleeps after ~15 min idle (first request takes 30-60 s) and **resets to the demo data** on every wake or redeploy, because SQLite lives on its ephemeral disk.
