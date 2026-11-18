@@ -1,0 +1,8 @@
+fastapi
+uvicorn[standard]
+sqlalchemy
+pydantic>=2
+pyjwt
+bcrypt
+httpx
+pytest
